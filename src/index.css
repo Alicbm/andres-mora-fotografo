@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #F0EDE8;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #090909;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(201, 169, 110, 0.3);
+    color: #F0EDE8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9A96E;
+    border-radius: 99px;
+  }
+}
+
+@layer components {
+  .label-ph {
+    @apply font-body font-medium text-[10px] uppercase tracking-[0.25em] text-ph-gold;
+  }
+
+  .btn-ph-gold {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-body font-medium text-sm transition-all duration-300 cursor-pointer;
+    background: #C9A96E;
+    color: #090909;
+  }
+  .btn-ph-gold:hover {
+    background: #E8D0A0;
+  }
+
+  .btn-ph-outline {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-body font-medium text-sm text-ph-white transition-all duration-300 cursor-pointer;
+    border: 1px solid rgba(201, 169, 110, 0.35);
+  }
+  .btn-ph-outline:hover {
+    border-color: rgba(201, 169, 110, 0.7);
+    background: rgba(201, 169, 110, 0.06);
+  }
+
+  /* Masonry grid via CSS columns */
+  .masonry-grid {
+    columns: 3;
+    column-gap: 10px;
+  }
+  @media (max-width: 1024px) {
+    .masonry-grid { columns: 2; }
+  }
+  @media (max-width: 640px) {
+    .masonry-grid { columns: 1; }
+  }
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* Gold divider line */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,169,110,0.35), transparent);
+  }
+
+  /* Grain texture overlay */
+  .noise-ph {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
