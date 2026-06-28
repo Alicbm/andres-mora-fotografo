@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 
 const NAV = [
   { label: 'Colecciones', href: '#colecciones' },
@@ -142,7 +142,7 @@ export default function Footer() {
           <p className="font-body text-ph-gray-muted text-xs">
             © {new Date().getFullYear()} Andrés Mora Fotografía — Todos los derechos reservados.
           </p>
-          <a href="https://alicbarandica.dev" target="_blank" rel="noopener noreferrer"
+          <a href="https://alicbarandicadev.vercel.app/" target="_blank" rel="noopener noreferrer"
             className="font-body text-[10px] transition-colors duration-300 hover:text-ph-gold"
             style={{ color: 'rgba(136,136,136,0.4)' }}>
             Dev. <span className="font-semibold">Alic Barandica</span>
